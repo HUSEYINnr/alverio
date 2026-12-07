@@ -1,0 +1,38 @@
+ALVERİO - YÖNETİCİ PANELİ KURULUMU
+
+Bu pakette mevcut sitenin tasarımı korunarak Supabase tabanlı ilan vitrini ve yönetici paneli eklendi.
+
+ÖNEMLİ: Panelin çalışması için önce Supabase hesabını/projeni oluşturup aşağıdaki ayarları tamamlamalısın. Bu dosyalar tek başına Supabase projesi oluşturmaz.
+
+1. https://supabase.com adresinden ücretsiz hesap aç ve New project ile proje oluştur.
+2. Supabase > Project Settings > API bölümünden Project URL ve anon/public key değerlerini kopyala.
+3. supabase-config.js dosyasını aç. BURAYA_SUPABASE_PROJECT_URL ve BURAYA_SUPABASE_ANON_KEY yazan yerleri kendi değerlerinle değiştir.
+4. Supabase > Authentication > Users bölümünden Add user ile kendi e-posta ve şifreni oluştur. Bu e-posta/şifreyi kimseyle paylaşma.
+5. Oluşturduğun kullanıcının UUID değerini kopyala.
+6. SUPABASE_KURULUM.sql dosyasını aç. İçindeki tüm ADMIN_USER_ID yazılarını kendi UUID değerinle değiştir. Sonra SQL Editor'de tamamını çalıştır.
+7. Supabase > Storage > New bucket bölümünden product-images adında bucket oluştur ve Public bucket seçeneğini aç.
+8. SUPABASE_KURULUM.sql içindeki Storage policy komutlarını da (aynı dosya) SQL Editor'de çalıştır. (İlk çalıştırmada bucket yoksa önce bucket oluşturup SQL'i tekrar çalıştırabilirsin.)
+9. Proje klasörünü GitHub'a/hostingine yükle. supabase-config.js içindeki anon/public key tarayıcıda görünür; bu normaldir. Service role key'i ASLA buraya yazma. Güvenliği RLS politikaları sağlar.
+10. Siteyi açıp Profilim > Yönetici girişi bağlantısından kendi hesabınla giriş yap. İlan ekleyebilir, düzenleyebilir, satıldı işaretleyebilir ve silebilirsin.
+
+DOSYALAR
+- index.html / style.css / script.js: ziyaretçilerin gördüğü site
+- admin.html / admin.css / admin.js: yönetici paneli
+- supabase-config.js: Supabase bağlantı bilgileri
+- SUPABASE_KURULUM.sql: veritabanı ve erişim kuralları
+
+NOTLAR
+- Fotoğraflar 8 MB sınırına tabidir.
+- İlanlar Supabase veritabanında, fotoğraflar Storage'da saklanır.
+- İlanları sadece belirlediğin yönetici UUID'si değiştirebilir. Diğer ziyaretçiler sadece okuyabilir.
+- Siteyi yerel bilgisayarda file:// ile açmak yerine VS Code Live Server veya hosting üzerinden açman daha sağlıklı olur.
+
+
+MÜŞTERİ MEMNUNİYETİ / YORUM ONAYI
+1. Supabase > SQL Editor bölümünde REVIEWS_SETUP.sql dosyasının tamamını çalıştır.
+2. Bu dosya mevcut reviews tablosunu korur, yorum erişim politikalarını yeniler ve admin UUID'sini tanımlı Alverio yönetici hesabıyla eşleştirir.
+3. Ziyaretçiler ana sayfanın altındaki Müşteri Memnuniyeti bölümünden ad, yıldız ve yorum gönderir.
+4. Gönderiler önce pending (onay bekliyor) durumunda kaydedilir. Yönetici paneline giriş yaptıktan sonra Müşteri yorumları bölümünden Onayla ve yayınla / Reddet / Sil işlemlerini yapabilirsin.
+5. Yalnızca onaylanan yorumlar ana sayfada görünür. Bekleyen yorumlar Supabase > Table Editor > reviews tablosunda da görünür.
+
+Not: Bu sürüm e-posta bildirimi göndermez. Yeni yorumları Supabase tablosundan veya admin.html yönetici panelinden kontrol edebilirsin.
